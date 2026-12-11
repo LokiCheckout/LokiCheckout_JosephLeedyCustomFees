@@ -32,7 +32,7 @@ $displayType = $customFeesViewModel->getDisplayType();
 ?>
 <?php /** @var TotalSegmentInterface $customFeeSegment */ ?>
 <?php foreach ($customFeeSegments as $customFeeSegment): ?>
-    <?php if ($customFeeSegment->getValue() === 0) {
+    <?php if ((float)$customFeeSegment->getValue() === 0.0) {
         continue;
     } ?>
     <?php $feeCode = 'custom-fee-' . $customFeeSegment->getCode(); ?>
