@@ -19,6 +19,10 @@ use Magento\Quote\Api\Data\TotalSegmentInterface;
 /** @var PriceFormatter $priceFormatter */
 
 $total = $block->getTotal();
+if (!$total instanceof TotalSegmentInterface) {
+    return;
+}
+
 $customFeeSegments = $total->getExtensionAttributes()?->getCustomFeeSegments();
 
 if (empty($customFeeSegments)) {
