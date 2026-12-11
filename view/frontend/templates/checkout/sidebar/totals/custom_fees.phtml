@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-/** @version 1.0.0 */
+/** @version 1.0.1 */
 
 use JosephLeedy\CustomFees\Model\DisplayType;
 use Loki\Components\Factory\ViewModelFactory;
@@ -37,26 +37,26 @@ $displayType = $customFeesViewModel->getDisplayType();
     } ?>
     <?php $feeCode = 'custom-fee-' . $customFeeSegment->getCode(); ?>
     <?php if ($displayType !== DisplayType::IncludingTax): ?>
-        <dt class="total label <?= /* @noEscape */ $css('', $feeCode . '-label') ?>">
+        <dt class="total label <?= $escaper->escapeHtml($css('', $feeCode . '-label')) ?>">
             <?php if ($displayType === DisplayType::Both): ?>
                 <?= $escaper->escapeHtml(__('%1 Excl. Tax', $customFeeSegment->getTitle() ?? '')) ?>
             <?php else: ?>
                 <?= $escaper->escapeHtml($customFeeSegment->getTitle() ?? '') ?>
             <?php endif; ?>
         </dt>
-        <dd class="total value <?= /* @noEscape */ $css('text-right', $feeCode . '-value') ?>">
+        <dd class="total value <?= $escaper->escapeHtml($css('text-right', $feeCode . '-value')) ?>">
             <?= /* @noEscape */ $priceFormatter->format($customFeeSegment->getValue()) ?>
         </dd>
     <?php endif; ?>
     <?php if ($displayType !== DisplayType::ExcludingTax): ?>
-        <dt class="total label <?= /* @noEscape */ $css('', $feeCode . '-label') ?>">
+        <dt class="total label <?= $escaper->escapeHtml($css('', $feeCode . '-label')) ?>">
             <?php if ($displayType === DisplayType::Both): ?>
                 <?= $escaper->escapeHtml(__('%1 Incl. Tax', $customFeeSegment->getTitle() ?? '')) ?>
             <?php else: ?>
                 <?= $escaper->escapeHtml($customFeeSegment->getTitle() ?? '') ?>
             <?php endif; ?>
         </dt>
-        <dd class="total value <?= /* @noEscape */ $css('text-right', $feeCode . '-value') ?>">
+        <dd class="total value <?= $escaper->escapeHtml($css('text-right', $feeCode . '-value')) ?>">
             <?= /* @noEscape */ $priceFormatter->format($customFeesViewModel->getValueWithTax($customFeeSegment)) ?>
         </dd>
     <?php endif; ?>
